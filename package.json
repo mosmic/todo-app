@@ -1,7 +1,7 @@
 {
   "name": "chapter_3",
   "version": "1.0.0",
-  "description": "A dockerised full stack application that uses a nodeJs backend, a PostgresSQL database, a Prisma ORM and JWT authentication",
+  "description": "A dockerised full stack application that uses a nodeJs backend, a PostgreSQL database, a Prisma ORM and JWT authentication",
   "main": "index.js",
   "scripts": {
     "dev": "node --watch --env-file=.env ./src/server.js",
