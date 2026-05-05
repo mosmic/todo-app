@@ -1,0 +1,48 @@
+### TEST GET /
+GET http://localhost:3000/
+
+### TEST POST register
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "testpassword"
+}
+
+
+### TEST POST login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "testpassword"
+}
+
+### TEST GET /todos (protected)
+GET http://localhost:3000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzc3OTczMjg3LCJleHAiOjE3NzgwNTk2ODd9.iIQDD_hr96aK2qQp8oRYcYxddKWPmyIp5lCMJJW4svw
+
+### TEST CREATE Todo
+POST http://localhost:3000/todos
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzc3OTczMjg3LCJleHAiOjE3NzgwNTk2ODd9.iIQDD_hr96aK2qQp8oRYcYxddKWPmyIp5lCMJJW4svw
+
+{
+  "task": "Test Todo"
+}
+
+### TEST UPDATE Todo
+PUT http://localhost:3000/todos/1
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzc3OTczMjg3LCJleHAiOjE3NzgwNTk2ODd9.iIQDD_hr96aK2qQp8oRYcYxddKWPmyIp5lCMJJW4svw
+
+{
+    "task": "Updated Test Todo",
+    "completed": 1
+}
+
+### TEST DELETE Todo
+DELETE http://localhost:3000/todos/1
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzc3OTczMjg3LCJleHAiOjE3NzgwNTk2ODd9.iIQDD_hr96aK2qQp8oRYcYxddKWPmyIp5lCMJJW4svw    
